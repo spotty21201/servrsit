@@ -251,10 +251,10 @@ function kindText(plan: PlanView, name: string, unit: string | null, dirs: reado
       return {
         title: `Update packages on ${name}`,
         scopeSummary: n === 0 ? "No package changes were prepared." : `${plural(n, "package update", "package updates")}, plan version ${plan.version}.`,
-        exclusions: ["No service restarts.", "No reboot.", "No package removals."],
+        exclusions: ["A service restart requested through ServrSit requires separate approval.", "No reboot.", "No package removals."],
         impact: [
-          "Updating a package can briefly interrupt a service that uses it. ServrSit cannot tell in advance which ones.",
-          "This plan restarts no services and does not reboot. A reboot may still be needed afterward; that would be a separate plan and approval.",
+          "Package installation can restart services and briefly interrupt them. ServrSit cannot predict which services will restart.",
+          "The server may need a reboot after the update. A reboot requires a separate plan and approval.",
         ],
         verifyChecks: n === 0
           ? ["Nothing will be checked because nothing is planned."]

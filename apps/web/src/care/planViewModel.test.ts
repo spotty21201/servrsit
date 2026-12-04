@@ -27,6 +27,8 @@ test("ready plan: specific label, action and target in the title, expiry in owne
   assert.equal(vm.expiry.relative, "in 12 min");
   assert.equal(vm.acknowledgements.length, 0);
   assert.equal(vm.scopeSummary, "2 package updates, plan version 1.");
+  assert.match(vm.impact.join(" "), /package installation can restart services/i);
+  assert.match(vm.exclusions.join(" "), /service restart requested through ServrSit requires separate approval/);
 });
 
 test("production plan: the contract's two confirmations with their exact text, and exactly the API's tokens are sent", () => {

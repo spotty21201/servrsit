@@ -14,7 +14,7 @@ The core loop is **inspect, explain, propose, approve, execute, verify.**
 - **Explain.** An AI assistant answers questions like "How's everyone?" from the latest checks. Every number it states is checked against the real data, and the reply is withheld if they don't match. The AI cannot run, approve or change anything.
 - **Propose.** Maintenance becomes a reviewable plan: exact packages and versions, impact, what will be verified, and a 15-minute expiry.
 - **Approve.** You approve one specific plan for one server. Chat replies like "yes, do it" never count as approval.
-- **Execute.** A small restricted helper on the server applies exactly the approved change. It accepts only signed requests, refuses replays, holds, locks, and anything that doesn't match the plan, and never restarts services as a side effect of an update.
+- **Execute.** A small restricted helper on the server applies exactly the approved change. It accepts only signed requests and refuses replays, holds, locks, and changes outside the plan. Package installation can restart services. A service restart requested through ServrSit requires a separate approval.
 - **Verify.** Installed versions are checked independently afterwards. "Command finished" is not treated as "verified".
 
 It also keeps a history of every check and operation (with export), tracks findings you can acknowledge or snooze, and compares servers against a baseline.
